@@ -15,6 +15,8 @@
 
 ## جرّبه
 
+في المتصفح، من غير أي تركيب: **[yallarussi.github.io/yalla-translit](https://yallarussi.github.io/yalla-translit/)**، اكتب أي كلمة روسية وهتشوف نطقها، وكل العبارات اللي في الكوربس فيها الكلمة دي.
+
 ```js
 const Y = require('yalla-translit');
 
