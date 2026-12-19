@@ -34,7 +34,7 @@ Y.phrase('Сколько это стоит?');
 ### في المتصفح، سطر واحد
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@1.0.0/dist/yalla-translit.full.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@v1.0.0/dist/yalla-translit.full.js"></script>
 <script>
   document.body.textContent = YallaTranslit.translit('Спасибо большое');
 </script>
@@ -61,9 +61,9 @@ const Y = require('yalla-translit/dist/yalla-translit.js');
 وفي المتصفح، لو عايز تحمّل الداتا بنفسك:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@1.0.0/dist/yalla-translit.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@v1.0.0/dist/yalla-translit.js"></script>
 <script>
-  fetch('https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@1.0.0/data/words.json')
+  fetch('https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@v1.0.0/data/words.json')
     .then(r => r.json())
     .then(d => YallaTranslit.setData({ words: d.words }));
 </script>
