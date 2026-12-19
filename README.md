@@ -29,6 +29,31 @@ Y.phrase('Сколько это стоит?');
 // { ru: 'Сколько это стоит?', ar: 'سْكُولْكَا إِيتَا سْتُوِيتْ', page: '', url: '' }
 ```
 
+## من الترمنال
+
+```bash
+npx yalla-translit "Сколько это стоит؟"
+# سْكُولْكَا إِيتَا سْتُوِيتْ
+
+npx yalla-translit word спасибо
+# سْپَاسِيبَا
+# https://yallarussi.com/نطق/spasibo
+
+cat russian.txt | npx yalla-translit
+```
+
+أو بعد التركيب من جيت هاب (`npm install github:yallarussi/yalla-translit`)، الأمر بيبقى `yalla` على طول:
+
+```bash
+yalla "Здравствуйте"          # نطق نص كامل
+yalla word карточка           # مدخل الكلمة من الكوربس
+yalla phrase "Спасибо большое"  # مدخل العبارة
+yalla search спасибо --limit 3  # بحث في العبارات
+yalla --json "Привет"         # مخرجات JSON
+```
+
+CLI بيشتغل من غير إنترنت ومن غير أي اعتماديات، ونفس المحرك اللي في المتصفح بالظبط.
+
 ## التركيب
 
 ### في المتصفح، سطر واحد
@@ -141,7 +166,13 @@ Y.translit('Здравствуйте, как дела?');   // زْدْرَاس�
 Y.word('спасибо').verified;              // true
 ```
 
-- Zero dependencies, 11 KB core, 139 KB with data (33 KB gzipped), works in the browser and in Node.
+```bash
+npx yalla-translit "Сколько это стоит?"   # سْكُولْكَا إِيتَا سْتُوِيتْ
+yalla word спасибо                        # the corpus entry
+echo "Привет" | yalla                     # from stdin
+```
+
+- Zero dependencies, 11 KB core, 139 KB with data (33 KB gzipped), works in the browser, in Node and on the command line.
 - `translit()` looks a phrase up in the corpus first, then each word, and only then falls back to the rules.
 - The rules reproduce 41.7% of the verified words character for character and 80% within two diacritics. The corpus itself writes a few conventions more than one way, so no single rule set matches all of it. `npm test` prints the numbers.
 - The only edits to the published data: trailing punctuation removed (89 words, 98 phrases) and two Persian yeh characters normalised to Arabic yeh.
