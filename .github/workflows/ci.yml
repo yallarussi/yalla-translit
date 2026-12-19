@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: test on node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run the corpus and engine checks
+        run: npm test
+      - name: Smoke-test the CLI
+        run: |
+          node bin/yalla.js "Сколько это стоит?"
+          node bin/yalla.js word спасибо --json
+          echo "Здравствуйте" | node bin/yalla.js
