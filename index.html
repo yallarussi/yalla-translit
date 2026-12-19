@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yalla-translit · النطق الروسي بالعربي</title>
+<meta name="description" content="محرك مفتوح المصدر يحوّل أي كلمة روسية إلى نطقها بالعربي، ومعه 1,173 كلمة و830 عبارة متراجعة من يلا روسي.">
+<style>
+  :root {
+    --ink: #1c1917;
+    --muted: #6b6560;
+    --line: #e7e2dc;
+    --paper: #fbf9f6;
+    --brand: #a63d2a;
+    --brand-soft: #f3e6e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+  header a.brand { color: var(--brand); text-decoration: none; font-weight: 700; font-size: 15px; }
+  h1 { font-size: 28px; line-height: 1.35; margin: 18px 0 8px; }
+  h1 code { font-size: 22px; direction: ltr; unicode-bidi: embed; }
+  .lede { color: var(--muted); margin: 0 0 24px; }
+  .box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  input[type=text] {
+    width: 100%;
+    font-size: 22px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    direction: ltr;
+    text-align: left;
+    font-family: inherit;
+  }
+  input[type=text]:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+  .out {
+    margin-top: 16px;
+    font-size: 30px;
+    line-height: 1.7;
+    min-height: 52px;
+    word-break: break-word;
+  }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .meta a { color: var(--brand); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chips button {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chips button:hover { border-color: var(--brand); color: var(--brand); }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  ul.phrases { list-style: none; margin: 0; padding: 0; }
+  ul.phrases li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  ul.phrases li:last-child { border-bottom: 0; }
+  .ru { direction: ltr; text-align: left; font-size: 16px; }
+  .ar { font-size: 19px; }
+  .mean { font-size: 14px; color: var(--muted); }
+  pre {
+    direction: ltr;
+    text-align: left;
+    background: #201d1a;
+    color: #f6f1ea;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  footer { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 16px; font-size: 14px; color: var(--muted); }
+  footer a { color: var(--brand); }
+</style>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="https://yallarussi.com">يلا روسي</a></header>
+
+  <h1>حوّل أي كلمة روسية إلى نطقها بالعربي</h1>
+  <p class="lede">
+    محرك مفتوح المصدر، شغّال في المتصفح، ومعه 1,173 كلمة و830 عبارة منشورة ومراجعة على
+    <a href="https://yallarussi.com" style="color:var(--brand)">yallarussi.com</a>.
+    الكلمة اللي في الداتا بتطلع زي ما هي منشورة بالظبط.
+  </p>
+
+  <div class="box">
+    <label for="q">اكتب بالروسي</label>
+    <input id="q" type="text" value="Здравствуйте" autocomplete="off" spellcheck="false">
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="meta" id="meta"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <h2>عبارات من الكوربس فيها الكلمة دي</h2>
+  <ul class="phrases" id="hits"></ul>
+
+  <h2>استخدمه في صفحتك</h2>
+  <pre>&lt;script src="https://cdn.jsdelivr.net/gh/yallarussi/yalla-translit@1.0.0/dist/yalla-translit.full.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  document.body.textContent = YallaTranslit.translit('Спасибо большое');
+&lt;/script&gt;</pre>
+
+  <footer>
+    <a href="https://github.com/yallarussi/yalla-translit">الكود على جيت هاب</a> ·
+    <a href="https://yallarussi.com">yallarussi.com</a> ·
+    <a href="https://yallarussi.com/pronounce">أداة النطق</a> ·
+    MIT
+  </footer>
+</main>
+
+<script src="dist/yalla-translit.full.js"></script>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var out = document.getElementById('out');
+  var meta = document.getElementById('meta');
+  var hits = document.getElementById('hits');
+  var chips = document.getElementById('chips');
+  var SAMPLES = ['спасибо', 'четыре', 'карточка', 'Здравствуйте', 'сколько это стоит', 'рублей', 'медленный'];
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function render() {
+    var q = input.value.trim();
+    out.textContent = '';
+    meta.textContent = '';
+    hits.innerHTML = '';
+    if (!q) return;
+
+    var single = /^[\u0400-\u04FF-]+$/.test(q);
+    var entry = single ? YallaTranslit.word(q) : null;
+    var ar = entry ? entry.ar : YallaTranslit.translit(q);
+    out.textContent = ar;
+
+    if (entry) {
+      meta.innerHTML = entry.verified
+        ? 'من الكوربس المنشور' + (entry.url ? ' · <a href="' + entry.url + '">صفحة الكلمة على يلا روسي</a>' : '')
+        : 'مش في الكوربس، النطق محسوب بالقواعد';
+    } else {
+      var p = YallaTranslit.phrase(q);
+      meta.textContent = p ? 'عبارة منشورة في الكوربس' : 'محسوب بالقواعد';
+    }
+
+    var found = YallaTranslit.searchPhrases(q, 6);
+    if (found.length) {
+      hits.innerHTML = found.map(function (p) {
+        return '<li><div class="ru">' + esc(p.ru) + '</div><div class="ar">' + esc(p.ar) + '</div></li>';
+      }).join('');
+    } else {
+      hits.innerHTML = '<li class="mean">مفيش عبارة منشورة فيها الكلمة دي.</li>';
+    }
+  }
+
+  chips.innerHTML = SAMPLES.map(function (s) {
+    return '<button type="button">' + esc(s) + '</button>';
+  }).join('');
+  chips.addEventListener('click', function (e) {
+    if (e.target.tagName !== 'BUTTON') return;
+    input.value = e.target.textContent;
+    render();
+  });
+
+  var t;
+  input.addEventListener('input', function () {
+    clearTimeout(t);
+    t = setTimeout(render, 120);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "yalla-translit",
+  "version": "1.0.0",
+  "description": "Russian to Arabic transliteration: the rule engine and the verified corpus from yallarussi.com",
+  "main": "dist/yalla-translit.full.js",
+  "browser": "dist/yalla-translit.full.js",
+  "unpkg": "dist/yalla-translit.full.js",
+  "jsdelivr": "dist/yalla-translit.full.js",
+  "files": [
+    "dist",
+    "data",
+    "src",
+    "docs",
+    "demo",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build/build.js",
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "russian",
+    "arabic",
+    "transliteration",
+    "pronunciation",
+    "russian-arabic",
+    "arabic-transliteration",
+    "translit",
+    "language-learning"
+  ],
+  "author": "Yalla Russi",
+  "license": "MIT",
+  "homepage": "https://yallarussi.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yallarussi/yalla-translit.git"
+  }
+}
