@@ -15,14 +15,31 @@ function clean(v) {
   return String(v).replace(PERSIAN_YEH, 'ي').replace(TRAILING, '').trim();
 }
 
-const wordsRaw = JSON.parse(fs.readFileSync(WORDS_IN, 'utf8'));
-const phrasesRaw = JSON.parse(fs.readFileSync(PHRASES_IN, 'utf8'));
+/* The raw exports come from the site. A clone does not have them, so fall back
+   to the data files already in the repo: they are the same rows, already
+   cleaned, and rebuilding from them is a no-op that keeps the build runnable. */
+function rawFromData(file, key) {
+  const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8'))[key];
+  const map = {};
+  for (const row of rows) map[row[0]] = row[1];
+  return map;
+}
+
+const hasExports = fs.existsSync(WORDS_IN) && fs.existsSync(PHRASES_IN);
+const wordsRaw = hasExports ? JSON.parse(fs.readFileSync(WORDS_IN, 'utf8')) : rawFromData('words.json', 'words');
+const phrasesRaw = hasExports ? JSON.parse(fs.readFileSync(PHRASES_IN, 'utf8')) : rawFromData('phrases.json', 'phrases');
+if (!hasExports) console.log('note            no site export found, rebuilding from data/*.json (no-op)');
 
 let stripped = 0;
 let persian = 0;
 
 /* word -> slug, from the site's own word-page list */
 const slugOf = new Map();
+if (!fs.existsSync(SLUGS)) {
+  for (const row of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'words.json'), 'utf8')).words) {
+    if (row[2]) slugOf.set(row[0], row[2]);
+  }
+}
 if (fs.existsSync(SLUGS)) {
   const rows = JSON.parse(fs.readFileSync(SLUGS, 'utf8'));
   for (const [slug, text] of rows) {
