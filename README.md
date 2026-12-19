@@ -40,7 +40,7 @@ Y.phrase('Сколько это стоит?');
 </script>
 ```
 
-النسخة دي فيها الداتا جواها (86 كيلوبايت، حوالي 25 كيلوبايت مضغوطة)، فمحتاج تحميل ملف تاني ولا إعدادات CORS.
+النسخة دي فيها الداتا جواها (139 كيلوبايت، حوالي 33 كيلوبايت مضغوطة)، فمحتاج تحميل ملف تاني ولا إعدادات CORS.
 
 ### في Node أو مع أي bundler
 
@@ -52,7 +52,7 @@ npm install github:yallarussi/yalla-translit
 const Y = require('yalla-translit');        // بالداتا
 ```
 
-أو لو عايز المحرك لوحده بدون داتا (10 كيلوبايت):
+أو لو عايز المحرك لوحده بدون داتا (11 كيلوبايت):
 
 ```js
 const Y = require('yalla-translit/dist/yalla-translit.js');
@@ -141,7 +141,7 @@ Y.translit('Здравствуйте, как дела?');   // زْدْرَاس�
 Y.word('спасибо').verified;              // true
 ```
 
-- Zero dependencies, 10 KB core, 86 KB with data, works in the browser and in Node.
+- Zero dependencies, 11 KB core, 139 KB with data (33 KB gzipped), works in the browser and in Node.
 - `translit()` looks a phrase up in the corpus first, then each word, and only then falls back to the rules.
 - The rules reproduce 41.7% of the verified words character for character and 80% within two diacritics. The corpus itself writes a few conventions more than one way, so no single rule set matches all of it. `npm test` prints the numbers.
 - The only edits to the published data: trailing punctuation removed (89 words, 98 phrases) and two Persian yeh characters normalised to Arabic yeh.
