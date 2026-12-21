@@ -82,7 +82,14 @@ const Y = require('yalla-translit');        // بالداتا
 أو لو عايز المحرك لوحده بدون داتا (11 كيلوبايت):
 
 ```js
-const Y = require('yalla-translit/dist/yalla-translit.js');
+const Y = require('yalla-translit/core');
+```
+
+ولو محتاج الكلمات أو العبارات لوحدها، تقدر تقرأ ملفات الكوربس مباشرة:
+
+```js
+const { words } = require('yalla-translit/data/words.json');
+const { phrases } = require('yalla-translit/data/phrases.json');
 ```
 
 وفي المتصفح، لو عايز تحمّل الداتا بنفسك:

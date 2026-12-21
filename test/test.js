@@ -20,6 +20,15 @@ const phrases = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data',
 const W = new Map(words.words.map(w => [w[0], w[1]]));
 const P = new Map(phrases.phrases.map(p => [p[0], p[1]]));
 
+/* Node package entry points, including the original bundle paths */
+const core = require('yalla-translit/core');
+check('package root', require('yalla-translit'), Y);
+check('rules only', core.stats().words, 0);
+check('legacy core', require('yalla-translit/dist/yalla-translit.js'), core);
+check('legacy full', require('yalla-translit/dist/yalla-translit.full.js'), Y);
+check('words export', require('yalla-translit/data/words.json').words.length, words.words.length);
+check('phrases export', require('yalla-translit/data/phrases.json').phrases.length, phrases.phrases.length);
+
 check('word count', words.words.length, 1173);
 check('phrase count', phrases.phrases.length, 830);
 
